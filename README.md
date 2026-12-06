@@ -29,6 +29,9 @@ Este repositorio contiene el **frontend**: la interfaz web hecha con React. No s
 | **Vite** | Servidor de desarrollo y compilación (`npm run dev`, `npm run build`) |
 | **CSS propio** | Estilos de la aplicación (`src/styles.css`) |
 | **Fetch API** | Llamadas HTTP al backend (`src/api/cliente.js`) |
+| **React Router** | Rutas de la aplicación y rutas protegidas por rol |
+| **Context API** | Compartir el usuario logueado en toda la app (`AuthContext`) |
+| **Hooks personalizados** | `useFetch` para cargar datos con estados de carga y error |
 
 ## Estructura del proyecto
 
@@ -38,7 +41,21 @@ vite.config.js           # configuración de Vite
 src/styles.css           # estilos globales
 src/api/                 # llamadas a la API (cliente.js + un archivo por recurso)
 src/utils/formato.js     # formato de moneda (Bs) y fechas
+src/context/             # AuthContext: usuario logueado, login y logout
+src/routes/RutaProtegida.jsx  # exige sesión y, opcionalmente, un rol
+src/components/          # Alerta, Campo, Cargando, Layout, EstadoStock
+src/hooks/               # useAuth y useFetch
+src/pages/               # una página por pantalla
 ```
+
+## Pantallas y rutas
+
+| Ruta | Acceso | Pantalla |
+|---|---|---|
+| `/login` | público | Inicio de sesión |
+| `/` | vendedor y admin | Panel con el resumen del día y alertas de stock |
+| `/productos` | vendedor y admin | Lista con búsqueda, filtro por categoría y stock bajo |
+| `/stock-bajo` | vendedor y admin | Productos bajo el stock mínimo |
 
 ## Instalación y ejecución
 
@@ -69,10 +86,19 @@ El frontend **no** usa las claves de Supabase: solo conoce la dirección del bac
 |---|---|---|
 | `VITE_API_URL` | URL base de la API del backend | `http://localhost:3000/api` |
 
+## Usuarios de prueba
+
+| Rol | Usuario | Contraseña |
+|---|---|---|
+| Administrador | `admin` | `Admin123` |
+| Vendedor | `vendedor` | `Vendedor123` |
+
 ## Manejo de errores
 
 - Todas las peticiones pasan por `src/api/cliente.js`, que convierte cualquier error en un `ApiError` con el mensaje que envía el backend.
 - Si el servidor no responde se muestra *"No se pudo conectar con el servidor"*.
+- Si el token vence (401), se cierra la sesión automáticamente y se vuelve al login.
+- Las rutas de administrador muestran *"Sin permiso"* a un vendedor (y el backend igual responde 403).
 
 ## Bitácora de aportes (commits)
 
@@ -80,3 +106,5 @@ El frontend **no** usa las claves de Supabase: solo conoce la dirección del bac
 |---|---|---|---|---|
 | 1 | Ruben Mamani Estaca | Product Owner | Inicio del proyecto React con Vite, estilos base y este README | React, Vite, CSS |
 | 2 | Maria Yuliana Flores Callari | Dev Frontend B | Cliente HTTP y servicios para consumir la API | Fetch API, variables de entorno de Vite |
+| 3 | Brayan Chejo Larico | Dev Frontend A | Login, contexto de autenticación y rutas protegidas | React Router, Context API, localStorage |
+| 4 | Maria Yuliana Flores Callari | Dev Frontend B | Layout, panel de inicio, lista de productos y alertas de stock | Hooks (`useFetch`), componentes |
