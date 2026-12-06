@@ -31,7 +31,6 @@ Este repositorio contiene el **frontend**: la interfaz web hecha con React. No s
 | **Fetch API** | Llamadas HTTP al backend (`src/api/cliente.js`) |
 | **React Router** | Rutas de la aplicación y rutas protegidas por rol |
 | **Context API** | Compartir el usuario logueado en toda la app (`AuthContext`) |
-| **Hooks personalizados** | `useFetch` para cargar datos con estados de carga y error |
 
 ## Estructura del proyecto
 
@@ -53,9 +52,6 @@ src/pages/               # una página por pantalla
 | Ruta | Acceso | Pantalla |
 |---|---|---|
 | `/login` | público | Inicio de sesión |
-| `/` | vendedor y admin | Panel con el resumen del día y alertas de stock |
-| `/productos` | vendedor y admin | Lista con búsqueda, filtro por categoría y stock bajo |
-| `/stock-bajo` | vendedor y admin | Productos bajo el stock mínimo |
 
 ## Instalación y ejecución
 
@@ -107,4 +103,3 @@ El frontend **no** usa las claves de Supabase: solo conoce la dirección del bac
 | 1 | Ruben Mamani Estaca | Product Owner | Inicio del proyecto React con Vite, estilos base y este README | React, Vite, CSS |
 | 2 | Maria Yuliana Flores Callari | Dev Frontend B | Cliente HTTP y servicios para consumir la API | Fetch API, variables de entorno de Vite |
 | 3 | Brayan Chejo Larico | Dev Frontend A | Login, contexto de autenticación y rutas protegidas | React Router, Context API, localStorage |
-| 4 | Maria Yuliana Flores Callari | Dev Frontend B | Layout, panel de inicio, lista de productos y alertas de stock | Hooks (`useFetch`), componentes |
