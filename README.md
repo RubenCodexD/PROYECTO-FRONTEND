@@ -28,6 +28,7 @@ Este repositorio contiene el **frontend**: la interfaz web hecha con React. No s
 | **React 19** | Librería para construir la interfaz con componentes |
 | **Vite** | Servidor de desarrollo y compilación (`npm run dev`, `npm run build`) |
 | **CSS propio** | Estilos de la aplicación (`src/styles.css`) |
+| **Fetch API** | Llamadas HTTP al backend (`src/api/cliente.js`) |
 
 ## Estructura del proyecto
 
@@ -35,6 +36,8 @@ Este repositorio contiene el **frontend**: la interfaz web hecha con React. No s
 index.html               # página base donde se monta React
 vite.config.js           # configuración de Vite
 src/styles.css           # estilos globales
+src/api/                 # llamadas a la API (cliente.js + un archivo por recurso)
+src/utils/formato.js     # formato de moneda (Bs) y fechas
 ```
 
 ## Instalación y ejecución
@@ -50,14 +53,30 @@ cd PROYECTO-FRONTEND
 npm install
 ```
 
+Crear el archivo `.env` copiando `.env.example` (ver *Variables de entorno*).
+
 ```bash
 npm run dev        # abre http://localhost:5173
 npm run build      # compila a dist/
 npm run lint       # revisa el código
 ```
 
+## Variables de entorno
+
+El frontend **no** usa las claves de Supabase: solo conoce la dirección del backend.
+
+| Variable | Descripción | Ejemplo |
+|---|---|---|
+| `VITE_API_URL` | URL base de la API del backend | `http://localhost:3000/api` |
+
+## Manejo de errores
+
+- Todas las peticiones pasan por `src/api/cliente.js`, que convierte cualquier error en un `ApiError` con el mensaje que envía el backend.
+- Si el servidor no responde se muestra *"No se pudo conectar con el servidor"*.
+
 ## Bitácora de aportes (commits)
 
 | # | Integrante | Rol | Qué se subió | Tecnologías |
 |---|---|---|---|---|
 | 1 | Ruben Mamani Estaca | Product Owner | Inicio del proyecto React con Vite, estilos base y este README | React, Vite, CSS |
+| 2 | Maria Yuliana Flores Callari | Dev Frontend B | Cliente HTTP y servicios para consumir la API | Fetch API, variables de entorno de Vite |
