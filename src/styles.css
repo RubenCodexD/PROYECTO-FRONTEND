@@ -1,0 +1,193 @@
+/* =====================================================================
+   styles.css — ESTILOS GLOBALES DE LA APLICACION (se importa en main.jsx)
+   ---------------------------------------------------------------------
+   - :root define variables de color (--azul, --rojo...) reutilizadas abajo
+   - Las clases (.btn, .tabla, .alerta, .badge...) las usan los componentes
+     con className="..."
+   - Al final: reglas responsive (celular) y de impresion (recibo de venta)
+   ===================================================================== */
+
+/* ============ Variables ============ */
+:root {
+  --azul: #1d4ed8;
+  --azul-oscuro: #1e3a8a;
+  --azul-claro: #dbeafe;
+  --verde: #15803d;
+  --verde-claro: #dcfce7;
+  --ambar: #b45309;
+  --ambar-claro: #fef3c7;
+  --rojo: #b91c1c;
+  --rojo-claro: #fee2e2;
+  --gris-900: #0f172a;
+  --gris-700: #334155;
+  --gris-500: #64748b;
+  --gris-300: #cbd5e1;
+  --gris-200: #e2e8f0;
+  --gris-100: #f1f5f9;
+  --blanco: #ffffff;
+  --radio: 10px;
+  --sombra: 0 1px 3px rgb(15 23 42 / 0.08), 0 1px 2px rgb(15 23 42 / 0.04);
+
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--gris-900);
+  background: var(--gris-100);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2 { margin: 0; }
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.1rem; margin-bottom: 0.75rem; }
+a { color: var(--azul); }
+
+/* ============ Layout ============ */
+.app { display: flex; min-height: 100vh; }
+
+.sidebar {
+  width: 230px;
+  flex-shrink: 0;
+  background: var(--gris-900);
+  color: var(--gris-200);
+  padding: 1.25rem 0.75rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+.marca { display: flex; align-items: center; gap: 0.6rem; font-weight: 700; font-size: 1.15rem; color: var(--blanco); padding: 0 0.5rem 1.25rem; }
+.sidebar nav { display: flex; flex-direction: column; gap: 2px; }
+.nav-enlace { color: var(--gris-300); text-decoration: none; padding: 0.6rem 0.75rem; border-radius: 8px; font-size: 0.95rem; }
+.nav-enlace:hover { background: rgb(255 255 255 / 0.07); color: var(--blanco); }
+.nav-enlace.active { background: var(--azul); color: var(--blanco); }
+
+.contenido { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  background: var(--blanco); padding: 0.75rem 1.5rem; border-bottom: 1px solid var(--gris-200);
+}
+.topbar strong { margin-right: 0.5rem; }
+.pagina { padding: 1.5rem; max-width: 1200px; width: 100%; }
+
+.encabezado { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
+.acciones { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin-top: 0.5rem; }
+.encabezado .acciones { margin-top: 0; }
+
+/* ============ Paneles y tarjetas ============ */
+.panel { background: var(--blanco); border-radius: var(--radio); box-shadow: var(--sombra); padding: 1.25rem; margin-bottom: 1.25rem; }
+.panel-titulo { display: flex; justify-content: space-between; align-items: baseline; }
+
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+.tarjeta {
+  background: var(--blanco); border-radius: var(--radio); box-shadow: var(--sombra);
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.25rem;
+  color: inherit; text-decoration: none; border-left: 4px solid var(--azul);
+}
+.tarjeta span { color: var(--gris-500); font-size: 0.9rem; }
+.tarjeta strong { font-size: 1.6rem; }
+.tarjeta small { color: var(--rojo); }
+.tarjeta-alerta { border-left-color: var(--ambar); background: var(--ambar-claro); }
+
+/* ============ Botones ============ */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+  background: var(--azul); color: var(--blanco); border: 1px solid transparent;
+  border-radius: 8px; padding: 0.55rem 1rem; font-size: 0.95rem; font-weight: 600;
+  cursor: pointer; text-decoration: none; font-family: inherit;
+}
+.btn:hover { background: var(--azul-oscuro); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn-secundario { background: var(--blanco); color: var(--gris-700); border-color: var(--gris-300); }
+.btn-secundario:hover { background: var(--gris-100); }
+.btn-peligro { background: var(--blanco); color: var(--rojo); border-color: #fca5a5; }
+.btn-peligro:hover { background: var(--rojo-claro); }
+.btn-chico { padding: 0.3rem 0.65rem; font-size: 0.85rem; }
+.btn-bloque { width: 100%; padding: 0.7rem; }
+
+/* ============ Formularios ============ */
+input, select, textarea {
+  font: inherit; padding: 0.55rem 0.7rem; border: 1px solid var(--gris-300);
+  border-radius: 8px; background: var(--blanco); color: inherit; width: 100%;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--azul-claro); border-color: var(--azul); }
+input:disabled { background: var(--gris-100); }
+
+.formulario { display: flex; flex-direction: column; gap: 0.9rem; }
+.campo { display: flex; flex-direction: column; gap: 0.3rem; flex: 1; min-width: 180px; }
+.campo-etiqueta { font-size: 0.88rem; font-weight: 600; color: var(--gris-700); }
+.campo-invalido input, .campo-invalido select, .campo-invalido textarea { border-color: var(--rojo); }
+.campo-error { color: var(--rojo); font-size: 0.82rem; }
+.campo-ayuda { color: var(--gris-500); font-size: 0.82rem; }
+.fila-campos { display: flex; gap: 1rem; flex-wrap: wrap; }
+.campo-linea { display: flex; align-items: center; gap: 0.4rem; white-space: nowrap; color: var(--gris-700); }
+.campo-linea input { width: auto; }
+
+.filtros { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; margin-bottom: 1rem; }
+.filtros > input[type='search'] { max-width: 320px; }
+.filtros > select { max-width: 240px; }
+.filtros .crece { flex: 1; max-width: none; }
+.check { display: flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+.check input { width: auto; }
+.input-cantidad { width: 90px; text-align: right; }
+
+/* ============ Tablas ============ */
+.tabla-contenedor { background: var(--blanco); border-radius: var(--radio); box-shadow: var(--sombra); overflow-x: auto; }
+.tabla { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+.tabla th { text-align: left; color: var(--gris-500); font-weight: 600; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.02em; background: var(--gris-100); }
+.tabla th, .tabla td { padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--gris-200); vertical-align: middle; }
+.tabla tbody tr:hover { background: #f8fafc; }
+.tabla tfoot td { border-bottom: none; }
+.tabla .num { text-align: right; font-variant-numeric: tabular-nums; }
+.tabla .total { font-size: 1.15rem; font-weight: 700; }
+.fila-alerta { background: #fffbeb; }
+.acciones-tabla { display: flex; gap: 0.4rem; }
+
+/* ============ Badges y alertas ============ */
+.badge { display: inline-block; white-space: nowrap; padding: 0.15rem 0.55rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+.badge-verde { background: var(--verde-claro); color: var(--verde); }
+.badge-ambar { background: var(--ambar-claro); color: var(--ambar); }
+.badge-rojo { background: var(--rojo-claro); color: var(--rojo); }
+.badge-azul { background: var(--azul-claro); color: var(--azul); }
+.badge-gris { background: var(--gris-200); color: var(--gris-700); }
+
+.alerta { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.7rem 1rem; border-radius: 8px; margin-bottom: 1rem; font-size: 0.93rem; }
+.alerta-error { background: var(--rojo-claro); color: var(--rojo); border: 1px solid #fecaca; }
+.alerta-exito { background: var(--verde-claro); color: var(--verde); border: 1px solid #bbf7d0; }
+.alerta-aviso { background: var(--ambar-claro); color: var(--ambar); border: 1px solid #fde68a; }
+.alerta-cerrar { background: none; border: none; font-size: 1.3rem; line-height: 1; color: inherit; cursor: pointer; }
+
+/* ============ Utilidades ============ */
+.texto-suave { color: var(--gris-500); }
+.texto-pequeno { font-size: 0.82rem; }
+.centro { text-align: center; }
+.vacio { text-align: center; padding: 3rem 1rem; background: var(--blanco); border-radius: var(--radio); box-shadow: var(--sombra); }
+.vacio .btn { margin-top: 0.5rem; }
+
+.cargando { display: flex; align-items: center; justify-content: center; gap: 0.6rem; padding: 2.5rem; color: var(--gris-500); }
+.spinner { width: 20px; height: 20px; border: 3px solid var(--gris-200); border-top-color: var(--azul); border-radius: 50%; animation: girar 0.8s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
+
+/* ============ Login ============ */
+.login-fondo { min-height: 100vh; display: grid; place-items: center; padding: 1rem; background: linear-gradient(135deg, var(--gris-900), var(--azul-oscuro)); }
+.login-tarjeta { background: var(--blanco); width: 100%; max-width: 380px; padding: 2rem; border-radius: 14px; box-shadow: 0 20px 40px rgb(0 0 0 / 0.25); display: flex; flex-direction: column; gap: 0.9rem; text-align: center; }
+.login-tarjeta .campo { text-align: left; }
+.login-tarjeta h1 { font-size: 1.4rem; }
+.login-tarjeta p { margin: 0; }
+code { background: var(--gris-100); padding: 0.1rem 0.35rem; border-radius: 4px; }
+
+/* ============ Recibo ============ */
+.recibo-cabecera { display: flex; gap: 2rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.recibo-cabecera div { display: flex; flex-direction: column; }
+
+/* ============ Responsive ============ */
+@media (max-width: 800px) {
+  .app { flex-direction: column; }
+  .sidebar { width: 100%; height: auto; position: static; padding: 0.75rem; }
+  .marca { padding-bottom: 0.75rem; }
+  .sidebar nav { flex-direction: row; overflow-x: auto; }
+  .nav-enlace { white-space: nowrap; }
+  .pagina { padding: 1rem; }
+}
+
+@media print {
+  .sidebar, .topbar, .no-imprimir, .alerta { display: none !important; }
+  .panel { box-shadow: none; }
+}
