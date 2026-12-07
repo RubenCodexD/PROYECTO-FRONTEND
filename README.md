@@ -39,6 +39,8 @@ Este repositorio contiene el **frontend**: la interfaz web hecha con React. No s
 index.html               # página base donde se monta React
 vite.config.js           # configuración de Vite
 src/styles.css           # estilos globales
+src/main.jsx             # punto de entrada (HashRouter + AuthProvider)
+src/App.jsx              # definición de rutas
 src/api/                 # llamadas a la API (cliente.js + un archivo por recurso)
 src/utils/formato.js     # formato de moneda (Bs) y fechas
 src/context/             # AuthContext: usuario logueado, login y logout
@@ -50,6 +52,8 @@ src/pages/               # una página por pantalla
 
 ## Pantallas y rutas
 
+Se usa `HashRouter` (las URLs llevan `#/`) para que funcione en GitHub Pages sin configurar el servidor.
+
 | Ruta | Acceso | Pantalla |
 |---|---|---|
 | `/login` | público | Inicio de sesión |
@@ -59,6 +63,10 @@ src/pages/               # una página por pantalla
 | `/productos/nuevo`, `/productos/:id/editar` | admin | Formulario de producto |
 | `/categorias` | admin | CRUD de categorías |
 | `/usuarios` | admin | Crear vendedores, cambiar rol, activar/desactivar |
+| `/ventas/nueva` | vendedor y admin | Registrar una venta con varios productos |
+| `/ventas` | vendedor y admin | Historial (el vendedor solo ve las suyas) |
+| `/ventas/:id` | vendedor y admin | Detalle / recibo de una venta |
+| `/entradas` | admin | Entradas de mercadería |
 
 ## Instalación y ejecución
 
@@ -96,6 +104,15 @@ El frontend **no** usa las claves de Supabase: solo conoce la dirección del bac
 | Administrador | `admin` | `Admin123` |
 | Vendedor | `vendedor` | `Vendedor123` |
 
+## Regla de negocio
+
+**El stock nunca puede quedar negativo y cada venta descuenta stock de forma consistente: si falla el registro de la venta, el stock no cambia. Se alerta de los productos bajo el stock mínimo.**
+
+- La regla se **garantiza en el backend y la base de datos** (transacción con bloqueo de filas en la función `registrar_venta` y `CHECK (stock >= 0)`). Ver el README del backend.
+- El frontend ayuda al usuario: no deja agregar al carrito más unidades que el stock disponible y marca en rojo los productos que lo excedan.
+- Si aun así el backend rechaza la venta (por ejemplo, otro vendedor vendió antes), se muestra el mensaje del servidor y se recarga el stock real.
+- Las alertas de stock bajo aparecen en el panel de inicio, en la lista de productos y en la pantalla **Stock bajo**.
+
 ## Manejo de errores
 
 - Todas las peticiones pasan por `src/api/cliente.js`, que convierte cualquier error en un `ApiError` con el mensaje que envía el backend.
@@ -113,3 +130,5 @@ El frontend **no** usa las claves de Supabase: solo conoce la dirección del bac
 | 3 | Brayan Chejo Larico | Dev Frontend A | Login, contexto de autenticación y rutas protegidas | React Router, Context API, localStorage |
 | 4 | Maria Yuliana Flores Callari | Dev Frontend B | Layout, panel de inicio, lista de productos y alertas de stock | Hooks (`useFetch`), componentes |
 | 5 | Brayan Chejo Larico | Dev Frontend A | Formularios de productos, categorías y usuarios con validación | Formularios controlados de React |
+| 6 | Maria Yuliana Flores Callari | Dev Frontend B | Registro de ventas (carrito), historial, detalle y entradas | React, manejo de errores de la API |
+| 7 | Brayan Chejo Larico | Dev Frontend A | Enrutamiento principal y punto de entrada de la app | React Router (`HashRouter`) |
