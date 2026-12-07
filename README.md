@@ -143,3 +143,32 @@ El frontend **no** usa las claves de Supabase: solo conoce la dirección del bac
 | 6 | Maria Yuliana Flores Callari | Dev Frontend B | Registro de ventas (carrito), historial, detalle y entradas | React, manejo de errores de la API |
 | 7 | Brayan Chejo Larico | Dev Frontend A | Enrutamiento principal y punto de entrada de la app | React Router (`HashRouter`) |
 | 8 | Ruben Mamani Estaca | Product Owner | Despliegue automático en GitHub Pages | GitHub Actions, GitHub Pages |
+| 9 | Maria Yuliana Flores Callari | Dev Frontend B | Revisión final y cierre del README | Markdown |
+
+---
+
+## GRUPO TECNOLOGÍAS EMERGENTES I
+
+**Paralelo:** 6to "C"
+
+**Integrantes:**
+
+1.- Ruben Mamani Estaca — Líder (Product Owner)<br>
+CI: 10071551<br>
+RU: 200075669
+
+2.- Jhonathan Josue Cahuaya Mamani — Dev Backend B<br>
+CI: 11074983<br>
+RU: 200088053
+
+3.- Cesar Quenallata Silvestre — Dev Backend A<br>
+CI: 12514849<br>
+RU: 200088187
+
+4.- Maria Yuliana Flores Callari — Dev Frontend B<br>
+CI: 14591286<br>
+RU: 200088217
+
+5.- Brayan Chejo Larico — Dev Frontend A<br>
+CI: 13676942<br>
+RU: 200091127
