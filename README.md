@@ -8,6 +8,7 @@ Este repositorio contiene el **frontend**: la interfaz web hecha con React. No s
 
 - Repositorio del frontend: https://github.com/RubenCodexD/PROYECTO-FRONTEND
 - Repositorio del backend: https://github.com/RubenCodexD/PROYECTO-BACKEND
+- Aplicación desplegada: https://rubencodexd.github.io/PROYECTO-FRONTEND/
 
 **Roles del sistema:** *Vendedor* (registra ventas) y *Administrador* (gestiona productos, categorías, entradas y usuarios).
 
@@ -32,6 +33,7 @@ Este repositorio contiene el **frontend**: la interfaz web hecha con React. No s
 | **React Router** | Rutas de la aplicación y rutas protegidas por rol |
 | **Context API** | Compartir el usuario logueado en toda la app (`AuthContext`) |
 | **Hooks personalizados** | `useFetch` para cargar datos con estados de carga y error |
+| **GitHub Actions + GitHub Pages** | Despliegue automático en cada push a `main` |
 
 ## Estructura del proyecto
 
@@ -48,6 +50,7 @@ src/routes/RutaProtegida.jsx  # exige sesión y, opcionalmente, un rol
 src/components/          # Alerta, Campo, Cargando, Layout, EstadoStock
 src/hooks/               # useAuth y useFetch
 src/pages/               # una página por pantalla
+.github/workflows/deploy.yml  # despliegue en GitHub Pages
 ```
 
 ## Pantallas y rutas
@@ -96,6 +99,7 @@ El frontend **no** usa las claves de Supabase: solo conoce la dirección del bac
 | Variable | Descripción | Ejemplo |
 |---|---|---|
 | `VITE_API_URL` | URL base de la API del backend | `http://localhost:3000/api` |
+| `VITE_BASE` | Carpeta de publicación (la define el workflow de GitHub Pages) | `/PROYECTO-FRONTEND/` |
 
 ## Usuarios de prueba
 
@@ -121,6 +125,12 @@ El frontend **no** usa las claves de Supabase: solo conoce la dirección del bac
 - Las rutas de administrador muestran *"Sin permiso"* a un vendedor (y el backend igual responde 403).
 - Los formularios validan en el navegador y además muestran los errores por campo que devuelve el backend (`detalles`).
 
+## Despliegue (GitHub Pages)
+
+1. **Settings → Pages → Source: GitHub Actions**.
+2. **Settings → Secrets and variables → Actions → Variables**: crear `VITE_API_URL` con la URL del backend desplegado (ej. `https://proyecto-backend.onrender.com/api`).
+3. Cada push a `main` ejecuta `.github/workflows/deploy.yml`, que compila y publica la app.
+
 ## Bitácora de aportes (commits)
 
 | # | Integrante | Rol | Qué se subió | Tecnologías |
@@ -132,3 +142,4 @@ El frontend **no** usa las claves de Supabase: solo conoce la dirección del bac
 | 5 | Brayan Chejo Larico | Dev Frontend A | Formularios de productos, categorías y usuarios con validación | Formularios controlados de React |
 | 6 | Maria Yuliana Flores Callari | Dev Frontend B | Registro de ventas (carrito), historial, detalle y entradas | React, manejo de errores de la API |
 | 7 | Brayan Chejo Larico | Dev Frontend A | Enrutamiento principal y punto de entrada de la app | React Router (`HashRouter`) |
+| 8 | Ruben Mamani Estaca | Product Owner | Despliegue automático en GitHub Pages | GitHub Actions, GitHub Pages |
