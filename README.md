@@ -39,6 +39,8 @@ Este repositorio contiene el **frontend**: la interfaz web hecha con React. No s
 index.html               # página base donde se monta React
 vite.config.js           # configuración de Vite
 src/styles.css           # estilos globales
+src/main.jsx             # punto de entrada (HashRouter + AuthProvider)
+src/App.jsx              # definición de rutas
 src/api/                 # llamadas a la API (cliente.js + un archivo por recurso)
 src/utils/formato.js     # formato de moneda (Bs) y fechas
 src/context/             # AuthContext: usuario logueado, login y logout
@@ -49,6 +51,8 @@ src/pages/               # una página por pantalla
 ```
 
 ## Pantallas y rutas
+
+Se usa `HashRouter` (las URLs llevan `#/`) para que funcione en GitHub Pages sin configurar el servidor.
 
 | Ruta | Acceso | Pantalla |
 |---|---|---|
@@ -127,3 +131,4 @@ El frontend **no** usa las claves de Supabase: solo conoce la dirección del bac
 | 4 | Maria Yuliana Flores Callari | Dev Frontend B | Layout, panel de inicio, lista de productos y alertas de stock | Hooks (`useFetch`), componentes |
 | 5 | Brayan Chejo Larico | Dev Frontend A | Formularios de productos, categorías y usuarios con validación | Formularios controlados de React |
 | 6 | Maria Yuliana Flores Callari | Dev Frontend B | Registro de ventas (carrito), historial, detalle y entradas | React, manejo de errores de la API |
+| 7 | Brayan Chejo Larico | Dev Frontend A | Enrutamiento principal y punto de entrada de la app | React Router (`HashRouter`) |
